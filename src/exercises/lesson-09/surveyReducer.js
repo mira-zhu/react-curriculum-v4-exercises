@@ -95,14 +95,64 @@ export function surveyReducer(state, action) {
     // ===== STUDENT IMPLEMENTATION TASKS =====
 
     case 'UPDATE_QUESTION_TEXT':
-      // TODO: Implement this action
-      console.log('TODO: Implement UPDATE_QUESTION_TEXT action');
-      return state;
+      return {
+        ...state,
+        questions: state.questions.map((q) => {
+          q.id === action.payload.questionId
+            ? { ...q, question: action.payload.newText }
+            : q;
+        }),
+      };
 
     case 'DELETE_QUESTION':
-      // TODO: Implement this action
-      console.log('TODO: Implement DELETE_QUESTION action');
-      return state;
+      return {
+        ...state,
+        questions: state.questions.filter((q) => {
+          q.id !== action.payload.questionId;
+        }),
+        ui: {
+          ...state.ui,
+          editingQuestionId: null, // todo: what about deleting non currently edited question?
+        },
+      };
+
+    case 'ADD_OPTION_TO_QUESTION':
+      if (action.payload.type === 'Multiple Choice') {
+        return {
+          ...state,
+          questions: state.questions.map((q) => {
+            q.id === action.payload.questionId
+              ? { ...q, options: [...q.options, action.payload.option] }
+              : q;
+          }),
+        };
+      }
+      break;
+
+    case 'UPDATE_OPTION_TEXT':
+      return {
+        ...state,
+        questions: state.questions.map((q) => {
+          q.id === action.payload.questionId
+            ? {
+                ...q,
+                options: q.options.map((o, i) => {
+                  i === action.payload.optionIndex ? action.payload.newText : o;
+                }),
+              }
+            : q;
+        }),
+      };
+
+    case 'DELETE_OPTION_FROM_QUESTION':
+      return {
+        ...state,
+        questions: state.questions.map((q) => {
+          q.id === action.payload.questionId
+            ? { ...q, options: q.options.splice(action.payload.optionIndex, 1) }
+            : q;
+        }),
+      };
 
     default:
       return state;
