@@ -41,6 +41,10 @@ export default function Home({ products }) {
             <p style={{ margin: 0 }}>
               <strong>${p.price.toFixed(2)}</strong>
             </p>
+
+            <Link to={`/lessons/lesson-10/products/${p.id}`}>
+              Go to Product
+            </Link>
           </article>
         ))}
       </div>
